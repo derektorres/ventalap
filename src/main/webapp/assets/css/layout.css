@@ -1,9 +1,116 @@
-/*
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
-*/
-/* 
-    Created on : 3 dic. 2026, 00:59:01
-    Author     : torre
-*/
+/* ==========================================================================
+   LAYOUT: estructura general con CSS Grid (mobile first)
+   Puntos de quiebre: 48em (tablet) y 64em (escritorio)
+   ========================================================================== */
 
+/* Estructura de toda la página: header / main / footer */
+body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+}
+
+body > header,
+body > footer { padding: 0.75rem 1rem; }
+
+main {
+    width: min(100%, 80rem);
+    margin-inline: auto;
+    padding: 1rem;
+}
+
+/* Catálogo público */
+.l-catalogo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "portada"
+        "filtros"
+        "lista"
+        "carrito";
+    gap: 1rem;
+}
+.l-portada { grid-area: portada; }
+.l-filtros { grid-area: filtros; }
+.l-lista   { grid-area: lista; }
+.l-carrito { grid-area: carrito; }
+
+.l-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 1rem;
+}
+
+/* Páginas con un solo formulario centrado (login, registro, errores) */
+.l-centrado {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 1rem;
+}
+.l-centrado > * { width: min(100%, 36rem); }
+
+/* Campos de formulario en rejilla */
+.formulario fieldset,
+.filtros fieldset {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+/* Panel de administración */
+.l-admin {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-content: start;
+}
+.l-pedidos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1rem;
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 48em) {
+    body > header,
+    body > footer { padding-inline: 2rem; }
+
+    main { padding: 1.5rem 2rem; }
+
+    .l-catalogo {
+        grid-template-columns: 17rem minmax(0, 1fr);
+        grid-template-areas:
+            "portada portada"
+            "filtros lista"
+            "carrito lista";
+        align-items: start;
+    }
+
+    .formulario--doble fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .formulario--doble .ancho-completo { grid-column: 1 / -1; }
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 64em) {
+    .l-catalogo {
+        grid-template-columns: 16rem minmax(0, 1fr) 19rem;
+        grid-template-areas:
+            "portada portada portada"
+            "filtros lista carrito";
+    }
+    .l-filtros,
+    .l-carrito {
+        position: sticky;
+        top: 1rem;
+    }
+
+    .l-admin--dos-columnas {
+        grid-template-columns: 22rem minmax(0, 1fr);
+        align-items: start;
+    }
+    .l-admin--dos-columnas > h1 { grid-column: 1 / -1; }
+
+    .formulario--doble fieldset { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
