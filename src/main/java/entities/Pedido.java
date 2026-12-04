@@ -5,7 +5,7 @@
 package entities;
 
 import java.math.BigDecimal;
-import java.security.Timestamp;
+import java.sql.Timestamp;
 import java.util.List;
 
 /**
@@ -166,5 +166,10 @@ public class Pedido {
     private Venta venta;
     private List<DetallePedido> detalles;
     private List<HistorialPedido> historial;
+
+    public Pedido() {
+
+    }
+    
     
 }

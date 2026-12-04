@@ -4,7 +4,7 @@
  */
 package entities;
 
-import java.security.Timestamp;
+import java.sql.Timestamp;
 
 /**
  *
@@ -102,4 +102,10 @@ public class HistorialPedido {
     private String estadoNuevo;
     private String comentario;
     private Timestamp fechaCambio;
+
+    public HistorialPedido() {
+
+    }
+    
+    
 }

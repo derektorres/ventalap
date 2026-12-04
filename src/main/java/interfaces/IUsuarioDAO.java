@@ -4,10 +4,23 @@
  */
 package interfaces;
 
+import entities.Usuario;
+import java.sql.SQLException;
+import java.util.List;
+
 /**
  *
  * @author torre
  */
 public interface IUsuarioDAO {
     
+    boolean registrar(Usuario usuario) throws SQLException;
+
+    Usuario buscarPorCorreo(String correo) throws SQLException;
+
+    Usuario buscarPorId(int id) throws SQLException;
+
+    boolean existeCorreo(String correo) throws SQLException;
+
+    List<Usuario> listarTodos() throws SQLException;
 }

@@ -70,5 +70,10 @@ public class Categoria {
     private String nombre;
     private String descripcion;
     private boolean activa;
+
+    public Categoria() {
+
+    }
+    
     
 }

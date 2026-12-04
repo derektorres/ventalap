@@ -102,5 +102,10 @@ public class DetallePedido {
     private int cantidad;
     private BigDecimal precioUnitario;
     private BigDecimal subtotal;
+
+    public DetallePedido() {
+ 
+    }
+    
     
 }

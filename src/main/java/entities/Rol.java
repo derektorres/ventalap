@@ -55,7 +55,9 @@ public class Rol {
     private int id;
     private String nombre;
     private String descripcion;
+
+    public Rol() {
+    }
     
-    
-    
+      
 }

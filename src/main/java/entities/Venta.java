@@ -5,7 +5,7 @@
 package entities;
 
 import java.math.BigDecimal;
-import java.security.Timestamp;
+import java.sql.Timestamp;
 
 /**
  *
@@ -133,5 +133,9 @@ public class Venta {
     private BigDecimal iva;
     private BigDecimal total;
     private Timestamp fechaVenta;
+
+    public Venta(){
+    }
+    
     
 }

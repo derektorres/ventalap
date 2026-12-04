@@ -4,7 +4,7 @@
  */
 package entities;
 
-import java.security.Timestamp;
+import java.sql.Timestamp;
 import java.util.Date;
 
 /**
@@ -165,4 +165,9 @@ public class Usuario {
     
     //atributo auxiliar para JOIN con tabla roles
     private Rol rol;
+
+    public Usuario() {
+    }
+    
+    
 }

@@ -253,5 +253,10 @@ public class Laptop {
     private String imagenUrl;
     private Date fechaIngreso;
     private boolean disponible;
+
+    public Laptop() {
+
+    }
+    
     
 }
