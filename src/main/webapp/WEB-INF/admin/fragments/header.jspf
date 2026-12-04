@@ -1,0 +1,17 @@
+<%-- any content can be specified here e.g.: --%>
+<%@ page pageEncoding="UTF-8" %>
+<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+<header>
+    <a class="marca" href="${pageContext.request.contextPath}/admin/laptops">
+        <img src="${pageContext.request.contextPath}/assets/img/logolaptop.png" alt="" width="40" height="40">
+        <span>VentaLap <small>Administración</small></span>
+    </a>
+    <nav aria-label="Administración">
+        <ul class="menu">
+            <li><a href="${pageContext.request.contextPath}/admin/laptops" ${requestScope['javax.servlet.forward.servlet_path'] eq '/admin/laptops' ? 'aria-current="page"' : ''}>Laptops</a></li>
+            <li><a href="${pageContext.request.contextPath}/admin/categorias" ${requestScope['javax.servlet.forward.servlet_path'] eq '/admin/categorias' ? 'aria-current="page"' : ''}>Categorías</a></li>
+            <li><a href="${pageContext.request.contextPath}/admin/ventas-pedidos" ${requestScope['javax.servlet.forward.servlet_path'] eq '/admin/ventas-pedidos' ? 'aria-current="page"' : ''}>Pedidos y ventas</a></li>
+            <li><a class="btn btn--secundario btn--chico" href="${pageContext.request.contextPath}/admin/logout">Cerrar sesión</a></li>
+        </ul>
+    </nav>
+</header>

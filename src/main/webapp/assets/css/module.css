@@ -1,0 +1,314 @@
+/* ==========================================================================
+   MODULE: componentes reutilizables (Flexbox para componentes)
+   ========================================================================== */
+
+/* ---------- Enlace de salto (accesibilidad) ---------- */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 10;
+    padding: 0.5rem 1rem;
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    border-radius: var(--radio);
+}
+.skip-link:focus { top: 0.5rem; }
+
+/* ---------- Encabezado y navegación ---------- */
+body > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+.marca img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.menu a:not(.btn) {
+    display: inline-block;
+    padding: 0.4rem 0.1rem;
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+}
+.menu a:not(.btn):hover { border-bottom-color: currentColor; }
+
+.lista-limpia {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ---------- Pie de página ---------- */
+body > footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    font-size: 0.9rem;
+}
+body > footer p { margin: 0; }
+body > footer a[href^="mailto:"]::before { content: "\2709\00a0"; }
+
+/* ---------- Portada ---------- */
+.portada {
+    padding: 1.5rem;
+    border-radius: var(--radio);
+}
+.portada p { max-width: 45ch; margin: 0; }
+
+/* ---------- Botones ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.1rem;
+    border: 2px solid;
+    border-radius: var(--radio);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+.btn--chico { padding: 0.3rem 0.7rem; font-size: 0.9rem; }
+
+/* ---------- Formularios ---------- */
+.formulario,
+.filtros {
+    padding: 1rem;
+    border: 1px solid;
+    border-radius: var(--radio);
+}
+.formulario fieldset,
+.filtros fieldset { border: 0; padding: 0; }
+.formulario legend,
+.filtros legend { padding: 0; font-size: 1.15rem; }
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-weight: 600;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid;
+    border-radius: var(--radio);
+    font-weight: 400;
+}
+textarea { min-height: 6rem; resize: vertical; }
+input[type="file"] { font-weight: 400; }
+input[type="checkbox"],
+input[type="radio"] {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--color-primario);
+}
+
+/* Etiquetas con casilla o botón de opción en línea */
+label:has(> input[type="checkbox"]),
+label:has(> input[type="radio"]) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 400;
+}
+
+/* Grupos de opciones (radio) */
+.formulario .opciones,
+.filtros .opciones,
+.opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.opciones legend { font-size: 1rem; font-weight: 600; padding: 0; margin-bottom: 0.3rem; }
+
+.formulario--linea {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem 1rem;
+}
+.formulario--linea label { flex: 1 1 12rem; }
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+small { font-weight: 400; }
+output { font-weight: 700; }
+
+/* ---------- Tarjetas de laptop ---------- */
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    transition: transform 0.15s;
+}
+.tarjeta:hover { transform: translateY(-3px); }
+.tarjeta__imagen {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    border-radius: var(--radio);
+}
+.tarjeta__titulo { margin: 0; }
+.tarjeta__specs { margin: 0; font-size: 0.9rem; }
+.tarjeta__precio {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+.tarjeta .btn { margin-top: auto; }
+
+/* ---------- Carrito ---------- */
+.carrito {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid;
+    border-radius: var(--radio);
+}
+.carrito h2,
+.carrito p { margin: 0; }
+.carrito li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--color-borde);
+}
+.carrito__total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+/* ---------- Tablas ---------- */
+.tabla-scroll {
+    overflow-x: auto;
+    border: 1px solid;
+    border-radius: var(--radio);
+}
+.tabla-scroll table { margin: 0; min-width: 40rem; }
+caption {
+    padding: 0.75rem;
+    text-align: left;
+    font-weight: 600;
+}
+.tabla td:last-child { white-space: nowrap; }
+.tabla img {
+    width: 4rem;
+    height: 3rem;
+    object-fit: contain;
+}
+.tabla a[href^="mailto:"]::after { content: " \2197"; }
+
+/* ---------- Avisos e insignias ---------- */
+.aviso {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid;
+    border-radius: var(--radio);
+}
+.aviso::before {
+    content: "\2139";
+    font-weight: 700;
+}
+.aviso--exito::before { content: "\2713"; }
+.aviso--error::before { content: "\26A0"; }
+
+.insignia {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ---------- Pedidos del panel (relación uno a muchos) ---------- */
+.pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid;
+    border-radius: var(--radio);
+}
+.pedido header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+.pedido h3 { margin: 0; }
+.pedido dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+}
+.pedido dt { font-size: 0.85rem; }
+.pedido dd { margin: 0; font-weight: 600; }
+
+/* ---------- Mensaje de error 404 / 500 ---------- */
+.mensaje-error {
+    padding: 2rem 1rem;
+    border: 1px solid;
+    border-radius: var(--radio);
+    text-align: center;
+}
+.mensaje-error p:first-of-type {
+    margin: 0;
+    font-size: clamp(3rem, 12vw, 5rem);
+    font-weight: 800;
+    line-height: 1;
+}
+.mensaje-error p:first-of-type::after {
+    content: "";
+    display: block;
+    width: 4rem;
+    height: 4px;
+    margin: 0.75rem auto;
+    background: var(--color-acento);
+}

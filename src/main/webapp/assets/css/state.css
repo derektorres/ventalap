@@ -1,0 +1,67 @@
+/* ==========================================================================
+   STATE: estados que cambian por interacción o por JavaScript
+   ========================================================================== */
+
+.is-oculto { display: none !important; }
+
+/* Mensajes vacíos no ocupan espacio */
+[role="status"]:empty,
+[role="alert"]:empty { display: none; }
+
+/* Cargando: indicador giratorio */
+.is-cargando::after,
+[aria-busy="true"]::after {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    margin-left: auto;
+    border: 3px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.is-cargando::before { content: none; }
+
+/* Éxito y error aplicados por JS sobre un aviso */
+.is-exito {
+    background: var(--color-exito-fondo);
+    color: var(--color-exito);
+    border-color: var(--color-exito);
+}
+.is-error {
+    background: var(--color-error-fondo);
+    color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+/* Elemento activo o seleccionado */
+.is-activo { outline: 2px solid var(--color-primario); }
+
+/* Tarjetas sin existencias */
+.is-agotado { opacity: 0.6; }
+.is-agotado .tarjeta__precio { text-decoration: line-through; }
+
+/* Controles deshabilitados */
+button:disabled,
+.btn[aria-disabled="true"],
+input:disabled,
+select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Validación de formularios (solo tras escribir) */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+    border-color: var(--color-peligro);
+    box-shadow: 0 0 0 2px var(--color-error-fondo);
+}
+input:user-valid:required,
+textarea:user-valid:required { border-color: var(--color-exito); }
+
+/* Foco visible dentro del formulario */
+.formulario:focus-within,
+.filtros:focus-within { border-color: var(--color-primario); }

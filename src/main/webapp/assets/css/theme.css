@@ -1,0 +1,165 @@
+/* ==========================================================================
+   THEME: colores, tipografía y modo oscuro
+   ========================================================================== */
+:root {
+    --fuente: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    --color-fondo: #f1f5f9;
+    --color-superficie: #ffffff;
+    --color-texto: #0f172a;
+    --color-suave: #475569;
+    --color-borde: #cbd5e1;
+
+    --color-primario: #1d4ed8;
+    --color-primario-hover: #1e40af;
+    --color-sobre-primario: #ffffff;
+    --color-peligro: #b91c1c;
+
+    --color-barra: #0f172a;
+    --color-sobre-barra: #f8fafc;
+    --color-acento: #38bdf8;
+    --color-foco: #d97706;
+
+    --color-exito: #14532d;
+    --color-exito-fondo: #dcfce7;
+    --color-error: #7f1d1d;
+    --color-error-fondo: #fee2e2;
+    --color-info: #0c4a6e;
+    --color-info-fondo: #e0f2fe;
+
+    --radio: 0.5rem;
+    --sombra: 0 1px 3px rgba(15, 23, 42, 0.12), 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-fondo: #0b1220;
+        --color-superficie: #111c31;
+        --color-texto: #e5edf8;
+        --color-suave: #a8b6cc;
+        --color-borde: #2b3b57;
+        --color-primario: #60a5fa;
+        --color-primario-hover: #93c5fd;
+        --color-sobre-primario: #0b1220;
+        --color-peligro: #f87171;
+        --color-barra: #020617;
+        --color-foco: #fbbf24;
+        --color-exito: #bbf7d0;
+        --color-exito-fondo: #052e16;
+        --color-error: #fecaca;
+        --color-error-fondo: #450a0a;
+        --color-info: #bae6fd;
+        --color-info-fondo: #082f49;
+    }
+}
+
+body {
+    font-family: var(--fuente);
+    background: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+a { color: var(--color-primario); }
+a:hover { color: var(--color-primario-hover); }
+:focus-visible { outline-color: var(--color-foco); }
+
+/* Barra superior e inferior */
+body > header,
+body > footer {
+    background: var(--color-barra);
+    color: var(--color-sobre-barra);
+}
+body > header a,
+body > footer a { color: var(--color-sobre-barra); }
+body > header a:hover,
+body > footer a:hover { color: var(--color-acento); }
+
+.menu a[aria-current="page"] {
+    color: var(--color-acento);
+    border-bottom-color: var(--color-acento);
+}
+
+/* Botones */
+.btn {
+    background: var(--color-primario);
+    color: var(--color-sobre-primario);
+    border-color: var(--color-primario);
+}
+.btn:hover {
+    background: var(--color-primario-hover);
+    border-color: var(--color-primario-hover);
+    color: var(--color-sobre-primario);
+}
+.btn--secundario {
+    background: transparent;
+    color: var(--color-primario);
+}
+.btn--secundario:hover {
+    background: var(--color-primario);
+    color: var(--color-sobre-primario);
+}
+body > header .btn--secundario {
+    color: var(--color-sobre-barra);
+    border-color: var(--color-sobre-barra);
+}
+body > header .btn--secundario:hover {
+    background: var(--color-sobre-barra);
+    color: var(--color-barra);
+}
+.btn--peligro {
+    background: transparent;
+    color: var(--color-peligro);
+    border-color: var(--color-peligro);
+}
+.btn--peligro:hover {
+    background: var(--color-peligro);
+    color: #fff;
+    border-color: var(--color-peligro);
+}
+
+/* Superficies */
+.tarjeta,
+.formulario,
+.carrito,
+.filtros,
+.pedido,
+.tabla-scroll,
+.mensaje-error {
+    background: var(--color-superficie);
+    border-color: var(--color-borde);
+}
+.portada {
+    background: linear-gradient(135deg, var(--color-barra), var(--color-primario));
+    color: #f8fafc;
+}
+.tarjeta__precio { color: var(--color-primario); }
+.tarjeta__specs,
+small,
+caption,
+dt { color: var(--color-suave); }
+
+/* Controles de formulario */
+input,
+select,
+textarea {
+    background: var(--color-fondo);
+    border-color: var(--color-borde);
+}
+
+/* Tablas */
+.tabla thead th {
+    background: var(--color-barra);
+    color: var(--color-sobre-barra);
+}
+.tabla tbody tr:nth-child(even) { background: var(--color-fondo); }
+.tabla tbody tr:hover { background: var(--color-info-fondo); }
+
+/* Avisos */
+.aviso { background: var(--color-info-fondo); color: var(--color-info); border-color: var(--color-info); }
+.aviso--exito { background: var(--color-exito-fondo); color: var(--color-exito); border-color: var(--color-exito); }
+.aviso--error { background: var(--color-error-fondo); color: var(--color-error); border-color: var(--color-error); }
+
+/* Insignias de estado */
+.insignia { background: var(--color-info-fondo); color: var(--color-info); }
+.insignia--exito { background: var(--color-exito-fondo); color: var(--color-exito); }
+.insignia--error { background: var(--color-error-fondo); color: var(--color-error); }
