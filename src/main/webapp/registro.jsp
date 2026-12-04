@@ -40,7 +40,7 @@
         <main id="contenido" class="l-centrado">
             <h1>Crear cuenta</h1>
             <p>Los campos marcados con <abbr title="obligatorio">*</abbr> son obligatorios.</p>
-            <form id="form-registro" class="formulario" novalidate>
+            <form id="form-registro" class="formulario" novalidate method="post">
                 <fieldset>
                     <legend>Tus datos</legend>
                     <label for="reg-nombre">Nombre completo <abbr title="obligatorio">*</abbr>
@@ -73,7 +73,7 @@
             <p>&copy; 2026 VentaLap. Laptops nuevas y reacondicionadas.</p>
             <p><a href="mailto:contacto@ventalap.example">contacto@ventalap.example</a></p>
         </footer>
-        <script src="${pageContext.request.contextPath}/assets/js/api.js" defer></script>
-        <script src="${pageContext.request.contextPath}/assets/js/auth.js" defer></script>
+        <script src="${pageContext.request.contextPath}/assets/js/api.js"></script>
+        <script src="${pageContext.request.contextPath}/assets/js/auth.js"></script>
     </body>
 </html>
