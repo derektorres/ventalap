@@ -8,18 +8,12 @@
     'use strict';
 
     const API = global.VentaLapAPI;
-    if (!API) {
-        console.error('VentaLapAPI no está disponible. Verifica que api.js se cargue antes que auth.js.');
-        return;
-    }
-
-    // --- Helpers de sesion y roles ---
+    if (!API) return;
 
     function extraerSesion(respuesta) {
-        const origen = (respuesta && respuesta.datos && typeof respuesta.datos === 'object')
-            ? respuesta.datos
+        const origen = (respuesta && respuesta.data && typeof respuesta.data === 'object')
+            ? respuesta.data
             : (respuesta || {});
-
         return {
             token: origen.token || respuesta?.token || null,
             usuario: origen.usuario || respuesta?.usuario || null
@@ -28,9 +22,8 @@
 
     function esAdministrador(usuario) {
         if (!usuario) return false;
-        if (typeof usuario.rol === 'string') {
-            return usuario.rol.toLowerCase().includes('admin');
-        }
+        if (Number(usuario.rolId) === 1) return true;
+        if (typeof usuario.rol === 'string') return usuario.rol.toLowerCase().includes('admin');
         if (usuario.rol && typeof usuario.rol.nombre === 'string') {
             return usuario.rol.nombre.toLowerCase().includes('admin');
         }
@@ -47,9 +40,7 @@
         if (!elemento) return;
         elemento.textContent = texto || '';
         elemento.classList.remove('is-error', 'is-exito', 'is-cargando');
-        if (tipo) {
-            elemento.classList.add(tipo);
-        }
+        if (tipo) elemento.classList.add(tipo);
     }
 
     function rutaSeguraRedireccion(fallback) {
@@ -61,13 +52,10 @@
         return `${API.BASE_URL}${fallback}`;
     }
 
-    // --- Barra de navegacion dinamica (header ul.menu) ---
-
     function actualizarNavegacion() {
         const menu = document.querySelector('header nav ul.menu');
         if (!menu) return;
 
-        // Limpia elementos previos inyectados por auth.js si se re-ejecuta
         menu.querySelectorAll('[data-auth-item]').forEach((el) => el.remove());
 
         const linkLogin = menu.querySelector('a[href$="login.jsp"]');
@@ -112,16 +100,11 @@
         btnSalir.textContent = 'Cerrar sesión';
         btnSalir.addEventListener('click', () => {
             API.cerrarSesion();
-            global.dispatchEvent(new CustomEvent('ventalap:sesion-cambio', {
-                detail: { autenticado: false, usuario: null }
-            }));
             global.location.href = `${API.BASE_URL}/login.jsp?logout=1`;
         });
         liSalir.appendChild(btnSalir);
         menu.appendChild(liSalir);
     }
-
-    // --- Formulario de Inicio de Sesion (login.jsp) ---
 
     function inicializarLogin() {
         const form = document.getElementById('form-login');
@@ -138,14 +121,9 @@
             const correo = inputCorreo ? inputCorreo.value.trim() : '';
             const password = inputPassword ? inputPassword.value : '';
 
-            if (!correo) {
-                mostrarMensaje(mensajeEl, 'Ingresa tu correo electrónico.', 'is-error');
-                if (inputCorreo) inputCorreo.focus();
-                return;
-            }
-            if (inputCorreo && inputCorreo.validity.typeMismatch) {
+            if (!correo || (inputCorreo && inputCorreo.validity.typeMismatch)) {
                 mostrarMensaje(mensajeEl, 'Ingresa un correo electrónico válido.', 'is-error');
-                inputCorreo.focus();
+                if (inputCorreo) inputCorreo.focus();
                 return;
             }
             if (!password) {
@@ -166,11 +144,7 @@
                 }
 
                 API.guardarSesion(token, usuario);
-                global.dispatchEvent(new CustomEvent('ventalap:sesion-cambio', {
-                    detail: { autenticado: true, usuario }
-                }));
 
-                // Si es administrador, enviamos el formulario a /admin/login para abrir HttpSession
                 if (esAdministrador(usuario) && form.getAttribute('action')) {
                     mostrarMensaje(mensajeEl, 'Accediendo al panel de administración…', 'is-exito');
                     HTMLFormElement.prototype.submit.call(form);
@@ -185,8 +159,6 @@
             }
         });
     }
-
-    // --- Formulario de Registro (registro.jsp) ---
 
     function inicializarRegistro() {
         const form = document.getElementById('form-registro');
@@ -260,9 +232,6 @@
 
                 if (token && usuario) {
                     API.guardarSesion(token, usuario);
-                    global.dispatchEvent(new CustomEvent('ventalap:sesion-cambio', {
-                        detail: { autenticado: true, usuario }
-                    }));
                     mostrarMensaje(mensajeEl, 'Cuenta creada correctamente. Redirigiendo…', 'is-exito');
                     global.location.href = `${API.BASE_URL}/index.jsp`;
                     return;
@@ -279,16 +248,11 @@
         });
     }
 
-    // --- Inicializacion ---
-
     document.addEventListener('DOMContentLoaded', () => {
         actualizarNavegacion();
         inicializarLogin();
         inicializarRegistro();
     });
 
-    global.VentaLapAuth = {
-        actualizarNavegacion,
-        esAdministrador
-    };
+    global.VentaLapAuth = { actualizarNavegacion, esAdministrador };
 })(window);

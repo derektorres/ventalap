@@ -61,5 +61,7 @@
         </footer>
         <script src="${pageContext.request.contextPath}/assets/js/api.js" defer></script>
         <script src="${pageContext.request.contextPath}/assets/js/auth.js" defer></script>
+        <script src="${pageContext.request.contextPath}/assets/js/api.js" defer></script>
+        <script src="${pageContext.request.contextPath}/assets/js/auth.js" defer></script>
     </body>
 </html>

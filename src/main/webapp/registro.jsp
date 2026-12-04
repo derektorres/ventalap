@@ -73,7 +73,7 @@
             <p>&copy; 2026 VentaLap. Laptops nuevas y reacondicionadas.</p>
             <p><a href="mailto:contacto@ventalap.example">contacto@ventalap.example</a></p>
         </footer>
-        <script src="${pageContext.request.contextPath}/assets/js/api.js"></script>
-        <script src="${pageContext.request.contextPath}/assets/js/auth.js"></script>
+        <script src="${pageContext.request.contextPath}/assets/js/api.js" defer></script>
+        <script src="${pageContext.request.contextPath}/assets/js/auth.js" defer></script>
     </body>
 </html>
